@@ -1,0 +1,45 @@
+{
+  "uci_id": 563,
+  "name": "Iranian Churn",
+  "repository_url": "https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset",
+  "data_url": "https://archive.ics.uci.edu/static/public/563/data.csv",
+  "abstract": "This dataset is randomly collected from an Iranian telecom company's database over a period of 12 months.",
+  "area": "Business",
+  "tasks": [
+    "Classification",
+    "Regression"
+  ],
+  "characteristics": [
+    "Multivariate"
+  ],
+  "num_instances": 3150,
+  "num_features": 13,
+  "feature_types": [
+    "Integer"
+  ],
+  "demographics": [
+    "Age"
+  ],
+  "target_col": [
+    "Churn"
+  ],
+  "index_col": null,
+  "has_missing_values": "no",
+  "missing_values_symbol": null,
+  "year_of_dataset_creation": 2020,
+  "last_updated": "Sat Mar 09 2024",
+  "dataset_doi": "10.24432/C5JW3Z",
+  "creators": [],
+  "intro_paper": null,
+  "additional_info": {
+    "summary": "This dataset is randomly collected from an Iranian telecom company\u00e2\u20ac\u2122s database over a period of 12 months. A total of 3150 rows of data, each representing a customer, bear information for 13 columns. The attributes that are in this dataset\r\nare call failures, frequency of SMS, number of complaints, number of distinct calls, subscription length, age group, the charge amount, type of service, seconds of use, status, frequency of use, and Customer Value.\r\n\r\nAll of the attributes except for attribute churn is the aggregated data of the first 9 months. The churn labels are the state of the customers at the end of 12 months. The three months is the designated planning gap.",
+    "purpose": null,
+    "funded_by": null,
+    "instances_represent": null,
+    "recommended_data_splits": null,
+    "sensitive_data": null,
+    "preprocessing_description": null,
+    "variable_info": "Anonymous Customer ID\r\nCall Failures: number of call failures\r\nComplains: binary (0: No complaint, 1: complaint)\r\nSubscription Length: total months of subscription\r\nCharge Amount: Ordinal attribute (0: lowest amount, 9: highest amount)\r\nSeconds of Use: total seconds of calls\r\nFrequency of use: total number of calls\r\nFrequency of SMS: total number of text messages\r\nDistinct Called Numbers: total number of distinct phone calls \r\nAge Group: ordinal attribute (1: younger age, 5: older age)\r\nTariff Plan: binary (1: Pay as you go, 2: contractual)\r\nStatus: binary (1: active, 2: non-active)\r\nChurn: binary (1: churn, 0: non-churn) - Class label\r\nCustomer Value: The calculated value of customer",
+    "citation": null
+  }
+}

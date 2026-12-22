@@ -1,0 +1,12 @@
+# data/
+
+`raw/` holds the **untouched** download of UCI "Iranian Churn" (dataset 563). **Public data, not company data.**
+
+| File | Content |
+|---|---|
+| `raw/iranian_churn_raw.csv` | 3,150 rows × 14 cols: `fetch_ucirepo(id=563)` features + target concatenated column-wise, original column names (some contain doubled spaces), no other change |
+| `raw/variables_metadata.csv` | `ds.variables` as returned by ucimlrepo |
+| `raw/uci_metadata.json` | `ds.metadata` as returned by ucimlrepo (includes UCI's variable descriptions) |
+
+Source: https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset · DOI 10.24432/C5JW3Z · CC BY 4.0 (per the UCI dataset page; the ucimlrepo metadata `license` field was empty).
+Regenerate with `python src/fetch_data.py` (overwrites `raw/`). Never edit these files by hand; clean in memory (`src/data.py`) or write to a new folder.
