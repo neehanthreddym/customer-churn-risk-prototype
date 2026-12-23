@@ -1,6 +1,6 @@
 # Methodology
 
-Technical write-up for the churn-risk scoring prototype. Sections marked **(done)** describe work completed and measured in Day 1 ([reports/day1_data_audit_eda.md](../reports/day1_data_audit_eda.md)); sections marked **(planned)** describe the design for later days and contain **no results**.
+Technical write-up for the churn-risk scoring prototype. Sections marked **(done)** describe work completed and measured in Day 1 ([reports/day1_data_audit_eda.md](../reports/day1_data_audit_eda.md)) or Day 2 ([reports/day2_baseline_results.md](../reports/day2_baseline_results.md)); sections marked **(planned)** describe the design for later days and contain **no results**. Section 6 is partly done.
 
 > **Public data, not company data.** UCI *Iranian Churn* (dataset 563, DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z), CC BY 4.0 per the UCI dataset page).
 
@@ -41,9 +41,11 @@ With real company data the standard approach is a feature store or snapshot tabl
 
 **Exploratory signal strength.** A quick leakage probe (5-fold stratified CV, seed 42, no tuning, full data including duplicates) gave random-forest ROC-AUC of about 0.98. This is **exploratory and potentially optimistic**. It was computed before deduplication and before removing the leakage fields, and it is not a model result. Day 3 remeasures it under the final protocol.
 
-## 4. Duplicate and conflicting-label handling, and group-aware splitting (planned)
+## 4. Duplicate and conflicting-label handling, and group-aware splitting (done, Day 2)
 
-**Why it matters.** If identical rows land on both sides of a split, the model is scored on examples it has effectively memorised. In the Day 1 probe the measured inflation from duplicates was small (about 0.001 AUC for logistic regression, 0.003 for random forest), but the protocol should not depend on that.
+**Why it matters.** If identical rows land on both sides of a split, the model is scored on examples it has effectively memorised. In the Day 1 probe the measured inflation from duplicates was small (about 0.001 AUC for logistic regression, 0.003 for random forest), but the protocol does not depend on that.
+
+**Implemented in `src/splits.py` (measured, seed 42).** Removing the 300 exact duplicates leaves 2,850 rows with 446 churners (15.65%). The group key is the identical primary-feature vector (10 raw features): 2,826 groups, of which 23 have more than one row and 22 have conflicting labels (14 conflicting vectors on all 13 raw features, as in Day 1). The primary key is coarser than the 13-feature key, so it also protects the `Status` sensitivity variant. Conflicting rows are kept. A two-stage `StratifiedGroupKFold` gives train 1,710 rows / 268 churners, validation 570 / 89, test 570 / 89. Tests assert there is no group overlap between splits and none across CV folds. The test split has been assigned and saved (`data/processed/split_assignments.csv`) but **not scored**.
 
 **Protocol**
 1. **Remove exact duplicate rows** (all 14 columns identical, including the label) before the primary train/validation/test split. Report the deduplicated row count and churn rate (Day 1 reference: 2,850 rows, 446 churners, 15.65%; Day 2 recomputes).
@@ -53,7 +55,7 @@ With real company data the standard approach is a feature store or snapshot tabl
 
 Without customer IDs, grouping by feature vector is the best available proxy for "same customer"; it cannot detect near-duplicates.
 
-## 5. Feature treatment (planned)
+## 5. Feature treatment (done, Day 2)
 
 | Variable | Type | Treatment |
 |---|---|---|
@@ -66,18 +68,23 @@ Without customer IDs, grouping by feature vector is the best available proxy for
 | `Seconds of Use`, `Frequency of use`, `Frequency of SMS`, `Distinct Called Numbers` | Skewed non-negative counts | `log1p` or rank transform for linear models; trees need none. Keep outliers (not removed in Day 1) |
 | `Age`, `Customer Value` | Excluded | See §3 |
 
-All fitted transforms (scalers, encoders, any binning) live **inside** the cross-validation pipeline and are fitted on training folds only.
+All fitted transforms (imputers, encoders, scalers) live **inside** the scikit-learn pipeline and are fitted on training data or training folds only (`src/features.py`; a test checks that the scaler statistics come from the training split).
 
-## 6. Model development and validation design (planned)
+**Engineered features (Day 2).** Five row-wise, stateless features built only from the same customer's month 1–9 columns: `avg_call_seconds`, `call_failure_rate`, `sms_to_call_ratio`, `distinct_numbers_per_call` and the binary `no_voice_usage`. None uses the target, a cross-row statistic, or `Status`, `Customer Value` or `Age`; denominators are guarded or smoothed so no NaN or infinity is produced. They inherit the unverified assumption that all inputs stop at month 9.
 
-- **Baselines:** majority-class predictor and a single-feature rule, then regularised logistic regression (interpretable, well-calibrated reference).
-- **Candidates:** random forest and gradient-boosted trees, with modest, documented hyperparameter search inside the CV loop.
-- **Validation:** repeated stratified group k-fold on the training portion; report mean and spread across folds, not a single split. Because there is no time variable, results are an *in-distribution* estimate and are labelled as such.
+## 6. Model development and validation design (baselines done, tuning planned)
+
+- **Baselines (done, Day 2):** majority-class reference, logistic regression, random forest and gradient boosting (`HistGradientBoostingClassifier`), all with fixed, untuned settings and `class_weight='balanced'`, in a primary variant and a labeled `Status` sensitivity variant.
+- **Measured on validation, primary variant** (PR-AUC / ROC-AUC; chance PR-AUC 0.156): logistic regression 0.661 / 0.896, random forest 0.848 / 0.964, gradient boosting 0.912 / 0.979. Gradient boosting is the leading baseline; the ranking is indicative pending repeated CV. Validation was scored once per model and nothing was changed after viewing it.
+- **Planned (Day 3):** modest, documented hyperparameter search inside the CV loop.
+- **Validation:** Day 2 ran one 5-fold stratified group CV on the training split plus one validation read. Planned: repeated stratified group k-fold, reporting mean and spread across folds, not a single split. Because there is no time variable, results are an *in-distribution* estimate and are labelled as such.
 - **Metrics:** ROC-AUC, PR-AUC (headline), precision, recall, F1, confusion matrix at the chosen threshold, Brier score. Compare against the majority-class baseline (84.3% accuracy) to make clear accuracy is not informative.
 - **Variants:** primary (no `Status`, `Customer Value`, `Age`) versus sensitivity (adds `Status`), reported side by side and clearly labeled.
 - **Reproducibility:** fixed seeds, pinned versions once the environment is frozen, deterministic data fetch.
 
 ## 7. Calibration and decision-threshold methodology (planned)
+
+*Status after Day 2:* the baselines use `class_weight='balanced'`, so their probabilities are **not calibrated**, and the 0.5 threshold used for precision, recall, F1 and confusion matrices is a **placeholder** for model comparison only. Neither has been addressed yet.
 
 **Calibration.** Plot reliability curves and compute the Brier score on out-of-fold predictions. If miscalibrated, fit Platt scaling or isotonic regression on data not used for model fitting (nested within CV), and re-check. Class weighting for imbalance distorts probabilities, so calibration is evaluated after any such adjustment.
 

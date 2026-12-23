@@ -36,7 +36,8 @@ The score supports one decision: **which customers should a retention team conta
 
 - Supervisor-approved **internal training prototype**, using public data only.
 - **Day 1 complete:** project scaffold, raw data fetch, data audit, EDA and leakage assessment ([report](reports/day1_data_audit_eda.md)).
-- **Modeling in progress:** no model has been trained as a deliverable yet. The only model scores in this repository are exploratory leakage probes (see [Limitations](#limitations-and-risks)).
+- **Day 2 complete:** deduplication, group-aware split, leakage-safe preprocessing, feature engineering and three untuned baseline models ([report](reports/day2_baseline_results.md), [experiment table](reports/day2_experiments.csv)).
+- **Modeling in progress:** the baselines are not final models. Tuning, repeated cross-validation, calibration, threshold selection and the single test-set evaluation are planned for Day 3. The test set has not been scored.
 
 ## Dataset
 
@@ -55,23 +56,51 @@ The dataset has no customer ID and no timestamp column. The raw download is stor
 
 ## Methodology
 
-The workflow below is the plan for the whole prototype. Items marked ✅ are done; the rest are planned and have no results yet.
+The workflow below covers the whole prototype. Items marked ✅ are done and measured; the rest are planned and have no results yet.
 
 | Stage | Description | Status |
 |---|---|---|
 | Data audit | Types, missing values, duplicates, consistency checks against UCI documentation | ✅ Day 1 |
 | EDA | Distributions, outliers, cardinality, churn rate by segment | ✅ Day 1 |
 | Leakage analysis | Assess `Status` and `Customer Value`; check redundant columns | ✅ Day 1 |
-| Deduplication and group-aware splitting | Remove exact duplicates before splitting; keep identical feature vectors on one side of every split | Planned (Day 2) |
-| Preprocessing | Ordinal, binary and continuous treatment; skew handling; fitted inside the CV pipeline only | Planned (Day 2) |
-| Baseline models | Majority-class and logistic regression, then tree-based models | Planned (Day 2–3) |
-| Cross-validation | Stratified, group-aware, repeated; test set touched once | Planned (Day 3) |
+| Deduplication and group-aware splitting | Exact duplicates removed before splitting; identical feature vectors kept on one side of every split and CV fold | ✅ Day 2 |
+| Preprocessing and feature engineering | Ordinal, binary and continuous treatment; log transform of skewed counts; five row-wise engineered features; all fitted inside the pipeline | ✅ Day 2 |
+| Baseline models | Majority-class reference, logistic regression, random forest, gradient boosting (untuned) | ✅ Day 2 |
+| Cross-validation | Day 2: single 5-fold stratified group CV on the training split. Planned: repeated CV, tuning inside CV, test set scored once | Partly done; repeated CV Day 3 |
 | Calibration | Reliability curves, Brier score, Platt/isotonic if needed | Planned (Day 3) |
 | Threshold selection | By error cost and review capacity, not a default 0.5 | Planned (Day 3) |
 | Error analysis | Slice false positives/negatives by segment | Planned (Day 3–4) |
 | Serving | Small FastAPI scoring service with input validation | Planned (Day 4) |
 
 Details are in [docs/methodology.md](docs/methodology.md).
+
+## Day 2 results: baseline models
+
+Full detail in [reports/day2_baseline_results.md](reports/day2_baseline_results.md); every metric is in [reports/day2_experiments.csv](reports/day2_experiments.csv). Seed 42.
+
+**Data and split.** Removing the 300 exact duplicates leaves **2,850 rows with 446 churners (15.65%)**. Rows are grouped by identical primary-feature vector (2,826 groups; 22 groups have conflicting labels, which are kept) and split ≈**60/20/20**, stratified and **group-aware**, so no feature vector appears in more than one split or CV fold. The **test set is untouched**.
+
+| Split | Rows | Churners | Churn rate |
+|---|---|---|---|
+| Train | 1,710 | 268 | 15.67% |
+| Validation | 570 | 89 | 15.61% |
+| Test (not scored) | 570 | 89 | 15.61% |
+
+**Validation results, primary model** (no `Status`, `Customer Value`, `Age`; scored once; chance-level PR-AUC = 0.156; precision/recall/F1 at a fixed 0.5 threshold):
+
+| Model | PR-AUC | ROC-AUC | Precision | Recall | F1 | CV PR-AUC (train, mean ± std) |
+|---|---|---|---|---|---|---|
+| Majority-class reference | 0.156 | 0.500 | 0.000 | 0.000 | 0.000 | 0.157 ± 0.001 |
+| Logistic regression | 0.661 | 0.896 | 0.456 | 0.753 | 0.568 | 0.787 ± 0.045 |
+| Random forest | 0.848 | 0.964 | 0.650 | 0.854 | 0.738 | 0.894 ± 0.040 |
+| **Gradient boosting** | **0.912** | **0.979** | 0.847 | 0.809 | 0.828 | 0.935 ± 0.024 |
+
+How to read this:
+- **Gradient boosting is the leading baseline** on both validation PR-AUC and CV PR-AUC. The **ranking is indicative only**: it rests on one validation split with 89 churners and a single CV run, and validation is below the CV mean for every model. Repeated cross-validation (Day 3) is needed before choosing a model.
+- **Probabilities are not yet calibrated.** The three real models use `class_weight='balanced'`, which distorts predicted probabilities. Calibration is planned for Day 3.
+- **The 0.5 threshold is a placeholder.** The precision, recall, F1 and confusion matrices use it only so models can be compared; the operating threshold will come from threshold analysis by error cost and review capacity.
+- **Remeasured random forest:** CV ROC-AUC 0.977 ± 0.012 and validation ROC-AUC 0.964 (primary features, deduplicated, group-aware). This replaces the exploratory ≈0.98 from Day 1, which used a different protocol. It is still very high, which indicates strong signal in the remaining features rather than leakage through the three excluded fields; it does not rule out other sources of optimism, and no time-based validation is possible.
+- **`Status` sensitivity variant** (clearly labeled, never part of the primary model): validation PR-AUC changes by −0.016 (logistic regression), +0.038 (random forest) and +0.014 (gradient boosting), differences within what split noise could produce given the CV spread.
 
 ## Leakage controls
 
@@ -108,7 +137,7 @@ Small segments (e.g. Age Group 1, n = 123; Charge Amount ≥ 5) have very few ch
 
 ## Evaluation strategy
 
-Accuracy is uninformative here: always predicting "no churn" scores 84.3%. Planned metrics:
+Accuracy is uninformative here: always predicting "no churn" scores 84.3% (84.4% after deduplication). Day 2 reports the metrics below except calibration and threshold analysis, which are planned for Day 3:
 
 - **ROC-AUC** for overall ranking quality.
 - **PR-AUC** as the headline metric. With 15.7% positives, ROC-AUC can look strong while precision at useful recall is poor; PR-AUC directly reflects the precision/recall trade-off on the minority class.
@@ -125,19 +154,26 @@ Accuracy is uninformative here: always predicting "no churn" scores 84.3%. Plann
 ├── requirements-dev.txt        test dependencies
 ├── data/
 │   ├── README.md               data provenance
-│   └── raw/                    untouched UCI download + metadata
+│   ├── raw/                    untouched UCI download + metadata
+│   └── processed/              split_assignments.csv (row id, group id, split)
 ├── docs/
 │   └── methodology.md          technical write-up
 ├── notebooks/                  exploratory notebooks (empty on Day 1)
 ├── reports/
 │   ├── day1_data_audit_eda.md  Day 1 audit and EDA
+│   ├── day2_baseline_results.md  Day 2 baseline results
+│   ├── day2_experiments.csv    machine-readable experiment table
 │   └── figures/
 ├── src/
 │   ├── data.py                 loader (normalises column names in memory)
 │   ├── fetch_data.py           downloads dataset 563 via ucimlrepo
-│   └── eda.py                  generates the Day 1 report
+│   ├── eda.py                  generates the Day 1 report
+│   ├── splits.py               dedup, feature-vector groups, group-aware split
+│   ├── features.py             engineered features and preprocessing pipeline
+│   └── train_baselines.py      CV, validation scoring, Day 2 report and CSV
 └── tests/
-    └── test_data.py            data sanity tests
+    ├── test_data.py            data sanity tests
+    └── test_day2.py            split, leakage-exclusion and pipeline tests
 ```
 
 ## Setup and reproduction
@@ -152,7 +188,8 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 python src/fetch_data.py    # optional: re-download dataset 563 into data/raw/
 python src/eda.py           # regenerates reports/day1_data_audit_eda.md and figures
-pytest -q                   # data sanity tests
+python src/train_baselines.py   # Day 2: split, CV, validation scoring; writes the Day 2 report and CSV
+pytest -q                   # data and pipeline tests
 ```
 
 `src/eda.py` uses a fixed random seed (42) and computes every number in the report. Package versions are not pinned in `requirements.txt` yet; the Day 1 run used pandas 3.1.2, numpy 2.5.5, scikit-learn 1.10.0, matplotlib 3.11.2, seaborn 0.13.2 and ucimlrepo 0.0.7.
@@ -162,7 +199,8 @@ pytest -q                   # data sanity tests
 - **Public historical data from one telecom.** Effect sizes and thresholds do not transfer to any other population.
 - **No timestamps and no customer IDs.** A time-based split is impossible, so validation is not a forward-in-time estimate, and duplicates cannot be resolved to customers.
 - **Duplicate and conflicting-label rows.** 300 exact duplicates and 14 conflicting-label feature vectors need an explicit, documented rule.
-- **Unusually strong exploratory signal.** A random forest reached ROC-AUC of about 0.98 in a quick Day 1 leakage probe (5-fold stratified CV, no tuning). This figure is **exploratory and potentially optimistic**; it is **not** a final model result. It will be remeasured after deduplication and removal of the leakage fields. Part of it is visible in simple segments (e.g. 0 churners among 788 top-quartile-usage customers; Complains = 1 churns at 83.0%).
+- **Unusually strong signal.** The Day 1 random-forest ROC-AUC of about 0.98 was an **exploratory and potentially optimistic** leakage probe, not a model result. Remeasured in Day 2 after deduplication, leakage-field removal and group-aware splitting, it is 0.977 ± 0.012 (CV) and 0.964 (validation): still very high. Part of the separation is visible in simple segments (e.g. 0 churners among 788 top-quartile-usage customers; Complains = 1 churns at 83.0%). Treat all scores as optimistic until validated on data with timestamps.
+- **Baselines only.** Day 2 models are untuned, uncalibrated and evaluated at a placeholder 0.5 threshold on one validation split with 89 churners. The model ranking is indicative, not conclusive.
 - **Documentation gaps.** `Status` timing/definition, the `Customer Value` formula and the units of usage fields are not documented.
 - **No causal interpretation.** The score ranks risk; it does not explain why customers leave or what intervention would work. Complaints, for instance, may follow rather than precede a decision to leave.
 
@@ -171,8 +209,8 @@ pytest -q                   # data sanity tests
 | Day | Focus |
 |---|---|
 | 1 ✅ | Scaffold, data fetch, audit, EDA, leakage assessment |
-| 2 | Deduplicate (report row count and churn rate), group-aware train/validation/test split, preprocessing pipeline, baselines (majority class, logistic regression); `Status` sensitivity variant |
-| 3 | Tree-based models, repeated CV, remeasure the exploratory ~0.98 AUC, calibration, threshold selection by cost and review capacity |
+| 2 ✅ | Deduplicated (2,850 rows, 15.65% churn), group-aware 60/20/20 split, leakage-safe preprocessing and feature engineering, logistic regression / random forest / gradient boosting baselines, `Status` sensitivity variant, remeasured exploratory AUC |
+| 3 | Hyperparameter tuning inside repeated group-aware CV, probability calibration, threshold selection by cost and review capacity, single final evaluation on the test set |
 | 4 | Error analysis by segment, model card, FastAPI scoring service, input validation, monitoring plan |
 
 ## License and attribution
