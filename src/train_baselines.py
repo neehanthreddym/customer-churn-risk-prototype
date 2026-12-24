@@ -152,7 +152,7 @@ def write_report(exp, sdesc, gs_primary, gs_all13, fold_sizes, bi, raw, dedup, m
     cvm = exp[exp.eval_scope == "cv_train_mean"].set_index(["variant", "model"])
     w = []; a = w.append
     a("# Day 2 — Preprocessing, Feature Engineering and Baseline Models\n")
-    a("> **Public data, not company data** (UCI *Iranian Churn*, dataset 563, DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z), CC BY 4.0 per the UCI page). "
+    a("> Data: UCI *Iranian Churn* (dataset 563, DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z), CC BY 4.0 per the UCI page). "
       "Supervisor-approved internal training prototype. All numbers are produced by `src/train_baselines.py`; the machine-readable table is `reports/day2_experiments.csv`.\n")
     a("## 1. Reproduce\n")
     a("```bash\nsource .venv/bin/activate\npython src/train_baselines.py   # split + CV + validation; writes this report and the CSV\npytest -q\n```\n")
@@ -197,7 +197,7 @@ def write_report(exp, sdesc, gs_primary, gs_all13, fold_sizes, bi, raw, dedup, m
             rows.append(row)
         return pd.DataFrame(rows).set_index("variant")
 
-    a("## 6. Results — validation split (scored once)\n")
+    a("## 6. Results — validation split (one read per model)\n")
     a(f"n = {bi['n_val']}, churners = {int(round(bi['val_churn_rate']*bi['n_val']))} ({P(bi['val_churn_rate'])}); chance-level PR-AUC = {bi['val_churn_rate']:.3f}.\n")
     a(md_table(res_table(val, False)) + "\n")
     a(f"## 7. Results — {CV_FOLDS}-fold stratified group CV on the training split (mean ± std over folds)\n")
@@ -234,7 +234,7 @@ def write_report(exp, sdesc, gs_primary, gs_all13, fold_sizes, bi, raw, dedup, m
     a(f"- **Small positive counts.** Validation has {bi['n_val']} rows and {int(round(bi['val_churn_rate']*bi['n_val']))} churners (training: {int(round(bi['train_churn_rate']*bi['n_train']))}); metrics have non-trivial sampling error. Group-stratified splits are approximately, not exactly, stratified.")
     a("- **Untuned, uncalibrated, fixed-threshold.** Baselines use default-style hyperparameters, `class_weight='balanced'` distorts probabilities, and the 0.5 threshold is arbitrary. None of this is a final model.")
     a("- **Test set untouched.** Final evaluation is deferred to Day 3, after model and threshold choices are frozen on train/validation only.")
-    a("- **Public data, single telecom, observational.** Results do not transfer to any company's customers and carry no causal interpretation. The unverified assumption that every feature stops at month 9 (UCI documentation) still applies.\n")
+    a("- **Single telecom dataset, observational.** Results may not generalise to other populations and carry no causal interpretation. The unverified assumption that every feature stops at month 9 (UCI documentation) still applies.\n")
     a("## 11. Handed to Day 3\n")
     a("Hyperparameter tuning inside group-aware CV, probability calibration, threshold selection by error cost and review capacity, error analysis by segment, a single final evaluation on the held-out test split, and a decision on whether the `Status` sensitivity variant should inform any reporting.\n")
     REPORT.write_text("\n".join(w))

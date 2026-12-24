@@ -1,7 +1,7 @@
 """Day 1 data audit / EDA. Reads data/raw/, writes reports/day1_data_audit_eda.md
 and reports/figures/*.png. Every number in the report is computed here.
 
-Public UCI data (id=563, CC BY 4.0).
+Source: UCI Iranian Churn, dataset 563 (CC BY 4.0).
 Run:  python src/eda.py
 """
 import sys
@@ -194,7 +194,7 @@ def main():
     P = lambda x: f"{100 * x:.1f}%"
     # ================= REPORT =================
     w("# Day 1 — Data Audit & EDA: Customer Churn-Risk Prototype\n")
-    w("> **Public data, not company data.** UCI Machine Learning Repository, *Iranian Churn* (dataset 563), "
+    w("> Data: UCI Machine Learning Repository, *Iranian Churn* (dataset 563), "
       "DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z). License: the UCI dataset page lists CC BY 4.0; the ucimlrepo metadata `license` field was empty. "
       "Used for a supervisor-approved internal training prototype. "
       "All numbers below were computed by `src/eda.py` from `data/raw/iranian_churn_raw.csv`.\n")
@@ -286,7 +286,7 @@ def main():
     w(f"- **Imbalance** ({P(churn_rate)} positive): use PR-AUC, recall@k, calibration; avoid accuracy.")
     w("- **Complaints dominate:** `Complains` has the highest correlation with the label (§6) and is binary; check whether complaint timing precedes or follows the decision to leave (not knowable here).")
     w("- **Duplicates across folds** can inflate scores (small measured effect, §8) → dedupe or group before splitting.")
-    w("- **Generalisation:** this is one Iranian telco, anonymised public data; do not read thresholds or effect sizes as applicable to any company data.")
+    w("- **Generalisation:** this is one anonymised Iranian telecom dataset; thresholds and effect sizes may not generalise to other populations.")
     w("- **Ordinal vs categorical encodings:** keep `Charge Amount` / `Age Group` as ordered integers; one-hot `Tariff Plan`/`Status` as 0/1 flags.\n")
 
     w("## 11. Recommended feature decisions (Day 2 input)\n")

@@ -1,0 +1,1124 @@
+{
+ "n_train": 1710,
+ "n_val": 570,
+ "train_churners": 268,
+ "val_churners": 89,
+ "repeated_cv": {
+  "Logistic regression": {
+   "pr_auc_mean": 0.7859477768671651,
+   "pr_auc_std": 0.03848617898253581,
+   "pr_auc_std_of_repeat_means": 0.0013320690430818798,
+   "roc_auc_mean": 0.9351267700853377,
+   "roc_auc_std": 0.013168146699316709,
+   "roc_auc_std_of_repeat_means": 0.0008074775530162697
+  },
+  "Random forest": {
+   "pr_auc_mean": 0.8952082258693714,
+   "pr_auc_std": 0.02706890570983496,
+   "pr_auc_std_of_repeat_means": 0.00500506814820767,
+   "roc_auc_mean": 0.9775792211127472,
+   "roc_auc_std": 0.0068454256793733315,
+   "roc_auc_std_of_repeat_means": 0.00116267737141343
+  },
+  "HistGradientBoosting": {
+   "pr_auc_mean": 0.9408461687000588,
+   "pr_auc_std": 0.01884488927372576,
+   "pr_auc_std_of_repeat_means": 0.005106344774098233,
+   "roc_auc_mean": 0.9858574047845114,
+   "roc_auc_std": 0.006302796448529934,
+   "roc_auc_std_of_repeat_means": 0.0018631967808326424
+  }
+ },
+ "leaders": [
+  "HistGradientBoosting",
+  "Random forest"
+ ],
+ "n_configs": 30,
+ "best_family": "HistGradientBoosting",
+ "best_params": {
+  "class_weight": "balanced",
+  "learning_rate": 0.1,
+  "max_iter": 400,
+  "max_leaf_nodes": 31
+ },
+ "tuning_top": [
+  {
+   "rank": 1,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": \"balanced\", \"learning_rate\": 0.1, \"max_iter\": 400, \"max_leaf_nodes\": 31}",
+   "pr_auc_mean": 0.944716665628377,
+   "pr_auc_std": 0.020880804474501774,
+   "pr_auc_std_of_repeat_means": 0.00555119372397721,
+   "roc_auc_mean": 0.9866421027088436,
+   "roc_auc_std": 0.007120535978236622,
+   "roc_auc_std_of_repeat_means": 0.002192629233937555
+  },
+  {
+   "rank": 2,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": \"balanced\", \"learning_rate\": 0.05, \"max_iter\": 400, \"max_leaf_nodes\": 31}",
+   "pr_auc_mean": 0.9436663305981622,
+   "pr_auc_std": 0.019772714738891615,
+   "pr_auc_std_of_repeat_means": 0.006076801434088799,
+   "roc_auc_mean": 0.9865890073692293,
+   "roc_auc_std": 0.006353659364228742,
+   "roc_auc_std_of_repeat_means": 0.0020529340076131455
+  },
+  {
+   "rank": 3,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": null, \"learning_rate\": 0.1, \"max_iter\": 400, \"max_leaf_nodes\": 31}",
+   "pr_auc_mean": 0.943147748884384,
+   "pr_auc_std": 0.021547485219460618,
+   "pr_auc_std_of_repeat_means": 0.0049387644043472215,
+   "roc_auc_mean": 0.9861266578146448,
+   "roc_auc_std": 0.007410244171925399,
+   "roc_auc_std_of_repeat_means": 0.002143078043945375
+  },
+  {
+   "rank": 4,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": \"balanced\", \"learning_rate\": 0.1, \"max_iter\": 200, \"max_leaf_nodes\": 31}",
+   "pr_auc_mean": 0.9430050990445268,
+   "pr_auc_std": 0.021039849909366037,
+   "pr_auc_std_of_repeat_means": 0.005291325085105652,
+   "roc_auc_mean": 0.9866684115977271,
+   "roc_auc_std": 0.006174800219285566,
+   "roc_auc_std_of_repeat_means": 0.0016885448236681527
+  },
+  {
+   "rank": 5,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": null, \"learning_rate\": 0.05, \"max_iter\": 400, \"max_leaf_nodes\": 31}",
+   "pr_auc_mean": 0.9428699378490991,
+   "pr_auc_std": 0.021157183163249053,
+   "pr_auc_std_of_repeat_means": 0.004074501012251518,
+   "roc_auc_mean": 0.9864374103647982,
+   "roc_auc_std": 0.006316090779328578,
+   "roc_auc_std_of_repeat_means": 0.001233997544494625
+  },
+  {
+   "rank": 6,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": \"balanced\", \"learning_rate\": 0.1, \"max_iter\": 400, \"max_leaf_nodes\": 15}",
+   "pr_auc_mean": 0.9425252896128431,
+   "pr_auc_std": 0.019541172338949656,
+   "pr_auc_std_of_repeat_means": 0.005971175682525136,
+   "roc_auc_mean": 0.9860212471195162,
+   "roc_auc_std": 0.006866221574160357,
+   "roc_auc_std_of_repeat_means": 0.002382349100941286
+  },
+  {
+   "rank": 7,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": null, \"learning_rate\": 0.1, \"max_iter\": 400, \"max_leaf_nodes\": 15}",
+   "pr_auc_mean": 0.9420932201812363,
+   "pr_auc_std": 0.02145297468651395,
+   "pr_auc_std_of_repeat_means": 0.004923182657924928,
+   "roc_auc_mean": 0.9860233451004303,
+   "roc_auc_std": 0.007041387588457622,
+   "roc_auc_std_of_repeat_means": 0.002082557293108795
+  },
+  {
+   "rank": 8,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": null, \"learning_rate\": 0.1, \"max_iter\": 200, \"max_leaf_nodes\": 31}",
+   "pr_auc_mean": 0.9416035410731364,
+   "pr_auc_std": 0.02266426716836786,
+   "pr_auc_std_of_repeat_means": 0.0044689939809724214,
+   "roc_auc_mean": 0.9859698286197777,
+   "roc_auc_std": 0.006958048198914719,
+   "roc_auc_std_of_repeat_means": 0.0015456821122770165
+  }
+ ],
+ "tuning_best_by_family": {
+  "HistGradientBoosting": {
+   "rank": 1,
+   "model": "HistGradientBoosting",
+   "params": "{\"class_weight\": \"balanced\", \"learning_rate\": 0.1, \"max_iter\": 400, \"max_leaf_nodes\": 31}",
+   "pr_auc_mean": 0.944716665628377,
+   "pr_auc_std": 0.020880804474501774,
+   "pr_auc_std_of_repeat_means": 0.00555119372397721,
+   "roc_auc_mean": 0.9866421027088436,
+   "roc_auc_std": 0.007120535978236622,
+   "roc_auc_std_of_repeat_means": 0.002192629233937555
+  },
+  "Random forest": {
+   "rank": 24,
+   "model": "Random forest",
+   "params": "{\"class_weight\": null, \"min_samples_leaf\": 2}",
+   "pr_auc_mean": 0.9221538512945295,
+   "pr_auc_std": 0.023750822426766148,
+   "pr_auc_std_of_repeat_means": 0.006404019462123381,
+   "roc_auc_mean": 0.9824219398797323,
+   "roc_auc_std": 0.006100267924444959,
+   "roc_auc_std_of_repeat_means": 0.001514281463012692
+  }
+ },
+ "calibration": {
+  "uncalibrated": {
+   "pr_auc": 0.9107501415607273,
+   "roc_auc": 0.9745614239996262,
+   "brier": 0.04200275177962309,
+   "log_loss": 0.17180893982646733,
+   "n_exact_0_or_1": 0
+  },
+  "sigmoid": {
+   "pr_auc": 0.9107501415607273,
+   "roc_auc": 0.9745614239996262,
+   "brier": 0.038498113641198865,
+   "log_loss": 0.13447412718525378,
+   "n_exact_0_or_1": 0
+  },
+  "isotonic": {
+   "pr_auc": 0.894553856612644,
+   "roc_auc": 0.9719918708682753,
+   "brier": 0.037285536515195394,
+   "log_loss": 0.23926977775194896,
+   "n_exact_0_or_1": 225
+  }
+ },
+ "reliability": {
+  "uncalibrated": [
+   {
+    "bin": "0.0-0.1",
+    "count": 469,
+    "mean_score": 0.003321585349076555,
+    "observed_rate": 0.017057569296375266
+   },
+   {
+    "bin": "0.1-0.3",
+    "count": 15,
+    "mean_score": 0.1955567400385415,
+    "observed_rate": 0.5333333333333333
+   },
+   {
+    "bin": "0.3-0.5",
+    "count": 7,
+    "mean_score": 0.3867756878876541,
+    "observed_rate": 0.5714285714285714
+   },
+   {
+    "bin": "0.5-0.7",
+    "count": 1,
+    "mean_score": 0.6947489453990308,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "0.7-0.9",
+    "count": 12,
+    "mean_score": 0.8354421976413845,
+    "observed_rate": 0.75
+   },
+   {
+    "bin": "0.9-1.0",
+    "count": 66,
+    "mean_score": 0.9869796723415386,
+    "observed_rate": 0.8939393939393939
+   }
+  ],
+  "sigmoid": [
+   {
+    "bin": "0.0-0.1",
+    "count": 450,
+    "mean_score": 0.010841131915994843,
+    "observed_rate": 0.006666666666666667
+   },
+   {
+    "bin": "0.1-0.3",
+    "count": 29,
+    "mean_score": 0.1720548866120101,
+    "observed_rate": 0.3793103448275862
+   },
+   {
+    "bin": "0.3-0.5",
+    "count": 12,
+    "mean_score": 0.37053105184944624,
+    "observed_rate": 0.5
+   },
+   {
+    "bin": "0.5-0.7",
+    "count": 7,
+    "mean_score": 0.6540685381567706,
+    "observed_rate": 0.7142857142857143
+   },
+   {
+    "bin": "0.7-0.9",
+    "count": 19,
+    "mean_score": 0.7975459116855754,
+    "observed_rate": 0.7368421052631579
+   },
+   {
+    "bin": "0.9-1.0",
+    "count": 53,
+    "mean_score": 0.9696797128297443,
+    "observed_rate": 0.9433962264150944
+   }
+  ],
+  "isotonic": [
+   {
+    "bin": "0.0-0.1",
+    "count": 437,
+    "mean_score": 0.004237150195251128,
+    "observed_rate": 0.006864988558352402
+   },
+   {
+    "bin": "0.1-0.3",
+    "count": 30,
+    "mean_score": 0.14942269310113493,
+    "observed_rate": 0.13333333333333333
+   },
+   {
+    "bin": "0.3-0.5",
+    "count": 25,
+    "mean_score": 0.39899027801466824,
+    "observed_rate": 0.56
+   },
+   {
+    "bin": "0.5-0.7",
+    "count": 11,
+    "mean_score": 0.6124621438437028,
+    "observed_rate": 0.7272727272727273
+   },
+   {
+    "bin": "0.7-0.9",
+    "count": 19,
+    "mean_score": 0.8499138964252766,
+    "observed_rate": 0.7368421052631579
+   },
+   {
+    "bin": "0.9-1.0",
+    "count": 48,
+    "mean_score": 0.9806864278889126,
+    "observed_rate": 0.9583333333333334
+   }
+  ]
+ },
+ "calibration_diff_ci": {
+  "sigmoid": {
+   "brier": [
+    -0.006417750609440705,
+    -0.0008787435782187804
+   ],
+   "log_loss": [
+    -0.06680640524265587,
+    -0.012765979385850097
+   ]
+  },
+  "isotonic": {
+   "brier": [
+    -0.009444316037359821,
+    -0.00025373220680528595
+   ],
+   "log_loss": [
+    -0.04128941911931178,
+    0.23087941230049622
+   ]
+  }
+ },
+ "calibration_chosen": "sigmoid",
+ "val_metrics": {
+  "pr_auc": 0.9107501415607273,
+  "roc_auc": 0.9745614239996262,
+  "brier": 0.038498113641198865,
+  "log_loss": 0.13447412718525378,
+  "n_exact_0_or_1": 0
+ },
+ "val_capacity": [
+  {
+   "capacity": "top 5%",
+   "n_contacted": 29,
+   "precision_at_n": 0.9655172413793104,
+   "recall_at_n": 0.3146067415730337,
+   "lift": 6.1836497481596275,
+   "churners_captured": 28,
+   "churners_missed": 61,
+   "false_positives": 1,
+   "score_at_nth": 0.9791216753061779,
+   "n_at_or_above_score": 29
+  },
+  {
+   "capacity": "top 10%",
+   "n_contacted": 57,
+   "precision_at_n": 0.9298245614035088,
+   "recall_at_n": 0.5955056179775281,
+   "lift": 5.955056179775281,
+   "churners_captured": 53,
+   "churners_missed": 36,
+   "false_positives": 4,
+   "score_at_nth": 0.8819300887231478,
+   "n_at_or_above_score": 57
+  },
+  {
+   "capacity": "top 20%",
+   "n_contacted": 114,
+   "precision_at_n": 0.7456140350877193,
+   "recall_at_n": 0.9550561797752809,
+   "lift": 4.775280898876404,
+   "churners_captured": 85,
+   "churners_missed": 4,
+   "false_positives": 29,
+   "score_at_nth": 0.12351523148820905,
+   "n_at_or_above_score": 114
+  }
+ ],
+ "threshold": 0.12351523148820905,
+ "val_thresholds": [
+  {
+   "threshold": 0.05,
+   "alerts": 146,
+   "precision": 0.589041095890411,
+   "recall": 0.9662921348314607,
+   "f1": 0.7319148936170212,
+   "tn": 421,
+   "fp": 60,
+   "fn": 3,
+   "tp": 86
+  },
+  {
+   "threshold": 0.1,
+   "alerts": 120,
+   "precision": 0.7166666666666667,
+   "recall": 0.9662921348314607,
+   "f1": 0.8229665071770336,
+   "tn": 447,
+   "fp": 34,
+   "fn": 3,
+   "tp": 86
+  },
+  {
+   "threshold": 0.2,
+   "alerts": 100,
+   "precision": 0.81,
+   "recall": 0.9101123595505618,
+   "f1": 0.8571428571428572,
+   "tn": 462,
+   "fp": 19,
+   "fn": 8,
+   "tp": 81
+  },
+  {
+   "threshold": 0.3,
+   "alerts": 91,
+   "precision": 0.8241758241758241,
+   "recall": 0.8426966292134831,
+   "f1": 0.8333333333333334,
+   "tn": 465,
+   "fp": 16,
+   "fn": 14,
+   "tp": 75
+  },
+  {
+   "threshold": 0.5,
+   "alerts": 79,
+   "precision": 0.8734177215189873,
+   "recall": 0.7752808988764045,
+   "f1": 0.8214285714285714,
+   "tn": 471,
+   "fp": 10,
+   "fn": 20,
+   "tp": 69
+  },
+  {
+   "threshold": 0.7,
+   "alerts": 72,
+   "precision": 0.8888888888888888,
+   "recall": 0.7191011235955056,
+   "f1": 0.7950310559006211,
+   "tn": 473,
+   "fp": 8,
+   "fn": 25,
+   "tp": 64
+  },
+  {
+   "threshold": 0.9,
+   "alerts": 53,
+   "precision": 0.9433962264150944,
+   "recall": 0.5617977528089888,
+   "f1": 0.7042253521126761,
+   "tn": 478,
+   "fp": 3,
+   "fn": 39,
+   "tp": 50
+  }
+ ],
+ "val_at_rule": {
+  "threshold": 0.12351523148820905,
+  "alerts": 114,
+  "precision": 0.7456140350877193,
+  "recall": 0.9550561797752809,
+  "f1": 0.8374384236453202,
+  "tn": 452,
+  "fp": 29,
+  "fn": 4,
+  "tp": 85
+ },
+ "oof_at_rule": {
+  "threshold": 0.12351523148820905,
+  "alerts": 347,
+  "precision": 0.7319884726224783,
+  "recall": 0.9477611940298507,
+  "f1": 0.8260162601626017,
+  "tn": 1349,
+  "fp": 93,
+  "fn": 14,
+  "tp": 254
+ },
+ "errors": {
+  "validation": {
+   "segments": [
+    {
+     "segment": "Complains",
+     "value": "0",
+     "n": 529,
+     "churners": 61,
+     "fn": 4,
+     "miss_rate": 0.06557377049180328,
+     "non_churners": 468,
+     "fp": 25,
+     "false_alarm_rate": 0.053418803418803416
+    },
+    {
+     "segment": "Complains",
+     "value": "1",
+     "n": 41,
+     "churners": 28,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 13,
+     "fp": 4,
+     "false_alarm_rate": 0.3076923076923077
+    },
+    {
+     "segment": "Tariff Plan",
+     "value": "1",
+     "n": 524,
+     "churners": 88,
+     "fn": 4,
+     "miss_rate": 0.045454545454545456,
+     "non_churners": 436,
+     "fp": 28,
+     "false_alarm_rate": 0.06422018348623854
+    },
+    {
+     "segment": "Tariff Plan",
+     "value": "2",
+     "n": 46,
+     "churners": 1,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 45,
+     "fp": 1,
+     "false_alarm_rate": 0.022222222222222223
+    },
+    {
+     "segment": "Age Group",
+     "value": "1",
+     "n": 26,
+     "churners": 0,
+     "fn": 0,
+     "miss_rate": NaN,
+     "non_churners": 26,
+     "fp": 0,
+     "false_alarm_rate": 0.0
+    },
+    {
+     "segment": "Age Group",
+     "value": "2",
+     "n": 185,
+     "churners": 33,
+     "fn": 2,
+     "miss_rate": 0.06060606060606061,
+     "non_churners": 152,
+     "fp": 9,
+     "false_alarm_rate": 0.05921052631578947
+    },
+    {
+     "segment": "Age Group",
+     "value": "3",
+     "n": 260,
+     "churners": 39,
+     "fn": 2,
+     "miss_rate": 0.05128205128205128,
+     "non_churners": 221,
+     "fp": 17,
+     "false_alarm_rate": 0.07692307692307693
+    },
+    {
+     "segment": "Age Group",
+     "value": "4",
+     "n": 69,
+     "churners": 17,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 52,
+     "fp": 2,
+     "false_alarm_rate": 0.038461538461538464
+    },
+    {
+     "segment": "Age Group",
+     "value": "5",
+     "n": 30,
+     "churners": 0,
+     "fn": 0,
+     "miss_rate": NaN,
+     "non_churners": 30,
+     "fp": 1,
+     "false_alarm_rate": 0.03333333333333333
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "0",
+     "n": 314,
+     "churners": 72,
+     "fn": 3,
+     "miss_rate": 0.041666666666666664,
+     "non_churners": 242,
+     "fp": 27,
+     "false_alarm_rate": 0.1115702479338843
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "1",
+     "n": 101,
+     "churners": 8,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 93,
+     "fp": 1,
+     "false_alarm_rate": 0.010752688172043012
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "2-3",
+     "n": 129,
+     "churners": 8,
+     "fn": 1,
+     "miss_rate": 0.125,
+     "non_churners": 121,
+     "fp": 1,
+     "false_alarm_rate": 0.008264462809917356
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "4-10",
+     "n": 26,
+     "churners": 1,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 25,
+     "fp": 0,
+     "false_alarm_rate": 0.0
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q1",
+     "n": 152,
+     "churners": 55,
+     "fn": 3,
+     "miss_rate": 0.05454545454545454,
+     "non_churners": 97,
+     "fp": 23,
+     "false_alarm_rate": 0.23711340206185566
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q2",
+     "n": 137,
+     "churners": 24,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 113,
+     "fp": 4,
+     "false_alarm_rate": 0.035398230088495575
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q3",
+     "n": 127,
+     "churners": 10,
+     "fn": 1,
+     "miss_rate": 0.1,
+     "non_churners": 117,
+     "fp": 2,
+     "false_alarm_rate": 0.017094017094017096
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q4",
+     "n": 154,
+     "churners": 0,
+     "fn": 0,
+     "miss_rate": NaN,
+     "non_churners": 154,
+     "fp": 0,
+     "false_alarm_rate": 0.0
+    },
+    {
+     "segment": "Subscription length (train tertile)",
+     "value": "Q1",
+     "n": 187,
+     "churners": 32,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 155,
+     "fp": 6,
+     "false_alarm_rate": 0.03870967741935484
+    },
+    {
+     "segment": "Subscription length (train tertile)",
+     "value": "Q2",
+     "n": 192,
+     "churners": 33,
+     "fn": 2,
+     "miss_rate": 0.06060606060606061,
+     "non_churners": 159,
+     "fp": 8,
+     "false_alarm_rate": 0.050314465408805034
+    },
+    {
+     "segment": "Subscription length (train tertile)",
+     "value": "Q3",
+     "n": 191,
+     "churners": 24,
+     "fn": 2,
+     "miss_rate": 0.08333333333333333,
+     "non_churners": 167,
+     "fp": 15,
+     "false_alarm_rate": 0.08982035928143713
+    }
+   ],
+   "profiles": [
+    {
+     "group": "caught churners (TP)",
+     "n": 85,
+     "Seconds of Use": 1193.0,
+     "Frequency of use": 25.0,
+     "Frequency of SMS": 9.0,
+     "Distinct Called Numbers": 11.0,
+     "Subscription Length": 34.0,
+     "Call Failure": 5.0,
+     "Complains": 0.32941176470588235
+    },
+    {
+     "group": "missed churners (FN)",
+     "n": 4,
+     "Seconds of Use": 1064.0,
+     "Frequency of use": 20.5,
+     "Frequency of SMS": 4.5,
+     "Distinct Called Numbers": 19.5,
+     "Subscription Length": 37.5,
+     "Call Failure": 2.5,
+     "Complains": 0.0
+    },
+    {
+     "group": "false alarms (FP)",
+     "n": 29,
+     "Seconds of Use": 755.0,
+     "Frequency of use": 12.0,
+     "Frequency of SMS": 7.0,
+     "Distinct Called Numbers": 7.0,
+     "Subscription Length": 38.0,
+     "Call Failure": 5.0,
+     "Complains": 0.13793103448275862
+    },
+    {
+     "group": "correct non-churners (TN)",
+     "n": 452,
+     "Seconds of Use": 4020.0,
+     "Frequency of use": 68.0,
+     "Frequency of SMS": 33.0,
+     "Distinct Called Numbers": 26.0,
+     "Subscription Length": 35.0,
+     "Call Failure": 7.0,
+     "Complains": 0.01991150442477876
+    }
+   ]
+  },
+  "train_oof": {
+   "segments": [
+    {
+     "segment": "Complains",
+     "value": "0",
+     "n": 1563,
+     "churners": 141,
+     "fn": 14,
+     "miss_rate": 0.09929078014184398,
+     "non_churners": 1422,
+     "fp": 87,
+     "false_alarm_rate": 0.06118143459915612
+    },
+    {
+     "segment": "Complains",
+     "value": "1",
+     "n": 147,
+     "churners": 127,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 20,
+     "fp": 6,
+     "false_alarm_rate": 0.3
+    },
+    {
+     "segment": "Tariff Plan",
+     "value": "1",
+     "n": 1569,
+     "churners": 265,
+     "fn": 14,
+     "miss_rate": 0.052830188679245285,
+     "non_churners": 1304,
+     "fp": 93,
+     "false_alarm_rate": 0.07131901840490798
+    },
+    {
+     "segment": "Tariff Plan",
+     "value": "2",
+     "n": 141,
+     "churners": 3,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 138,
+     "fp": 0,
+     "false_alarm_rate": 0.0
+    },
+    {
+     "segment": "Age Group",
+     "value": "1",
+     "n": 63,
+     "churners": 0,
+     "fn": 0,
+     "miss_rate": NaN,
+     "non_churners": 63,
+     "fp": 0,
+     "false_alarm_rate": 0.0
+    },
+    {
+     "segment": "Age Group",
+     "value": "2",
+     "n": 533,
+     "churners": 90,
+     "fn": 4,
+     "miss_rate": 0.044444444444444446,
+     "non_churners": 443,
+     "fp": 34,
+     "false_alarm_rate": 0.07674943566591422
+    },
+    {
+     "segment": "Age Group",
+     "value": "3",
+     "n": 785,
+     "churners": 129,
+     "fn": 9,
+     "miss_rate": 0.06976744186046512,
+     "non_churners": 656,
+     "fp": 37,
+     "false_alarm_rate": 0.056402439024390245
+    },
+    {
+     "segment": "Age Group",
+     "value": "4",
+     "n": 232,
+     "churners": 48,
+     "fn": 1,
+     "miss_rate": 0.020833333333333332,
+     "non_churners": 184,
+     "fp": 17,
+     "false_alarm_rate": 0.09239130434782608
+    },
+    {
+     "segment": "Age Group",
+     "value": "5",
+     "n": 97,
+     "churners": 1,
+     "fn": 0,
+     "miss_rate": 0.0,
+     "non_churners": 96,
+     "fp": 5,
+     "false_alarm_rate": 0.052083333333333336
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "0",
+     "n": 943,
+     "churners": 230,
+     "fn": 9,
+     "miss_rate": 0.0391304347826087,
+     "non_churners": 713,
+     "fp": 84,
+     "false_alarm_rate": 0.11781206171107994
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "1",
+     "n": 344,
+     "churners": 22,
+     "fn": 2,
+     "miss_rate": 0.09090909090909091,
+     "non_churners": 322,
+     "fp": 5,
+     "false_alarm_rate": 0.015527950310559006
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "2-3",
+     "n": 322,
+     "churners": 16,
+     "fn": 3,
+     "miss_rate": 0.1875,
+     "non_churners": 306,
+     "fp": 4,
+     "false_alarm_rate": 0.013071895424836602
+    },
+    {
+     "segment": "Charge Amount band",
+     "value": "4-10",
+     "n": 101,
+     "churners": 0,
+     "fn": 0,
+     "miss_rate": NaN,
+     "non_churners": 101,
+     "fp": 0,
+     "false_alarm_rate": 0.0
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q1",
+     "n": 429,
+     "churners": 143,
+     "fn": 6,
+     "miss_rate": 0.04195804195804196,
+     "non_churners": 286,
+     "fp": 64,
+     "false_alarm_rate": 0.22377622377622378
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q2",
+     "n": 428,
+     "churners": 82,
+     "fn": 5,
+     "miss_rate": 0.06097560975609756,
+     "non_churners": 346,
+     "fp": 19,
+     "false_alarm_rate": 0.05491329479768786
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q3",
+     "n": 425,
+     "churners": 43,
+     "fn": 3,
+     "miss_rate": 0.06976744186046512,
+     "non_churners": 382,
+     "fp": 10,
+     "false_alarm_rate": 0.02617801047120419
+    },
+    {
+     "segment": "Usage level (seconds, train quartile)",
+     "value": "Q4",
+     "n": 428,
+     "churners": 0,
+     "fn": 0,
+     "miss_rate": NaN,
+     "non_churners": 428,
+     "fp": 0,
+     "false_alarm_rate": 0.0
+    },
+    {
+     "segment": "Subscription length (train tertile)",
+     "value": "Q1",
+     "n": 615,
+     "churners": 84,
+     "fn": 9,
+     "miss_rate": 0.10714285714285714,
+     "non_churners": 531,
+     "fp": 29,
+     "false_alarm_rate": 0.054613935969868174
+    },
+    {
+     "segment": "Subscription length (train tertile)",
+     "value": "Q2",
+     "n": 567,
+     "churners": 124,
+     "fn": 2,
+     "miss_rate": 0.016129032258064516,
+     "non_churners": 443,
+     "fp": 34,
+     "false_alarm_rate": 0.07674943566591422
+    },
+    {
+     "segment": "Subscription length (train tertile)",
+     "value": "Q3",
+     "n": 528,
+     "churners": 60,
+     "fn": 3,
+     "miss_rate": 0.05,
+     "non_churners": 468,
+     "fp": 30,
+     "false_alarm_rate": 0.0641025641025641
+    }
+   ],
+   "profiles": [
+    {
+     "group": "caught churners (TP)",
+     "n": 254,
+     "Seconds of Use": 1351.5,
+     "Frequency of use": 31.0,
+     "Frequency of SMS": 11.0,
+     "Distinct Called Numbers": 11.0,
+     "Subscription Length": 35.0,
+     "Call Failure": 7.0,
+     "Complains": 0.5
+    },
+    {
+     "group": "missed churners (FN)",
+     "n": 14,
+     "Seconds of Use": 1635.5,
+     "Frequency of use": 30.0,
+     "Frequency of SMS": 11.5,
+     "Distinct Called Numbers": 11.0,
+     "Subscription Length": 27.0,
+     "Call Failure": 3.5,
+     "Complains": 0.0
+    },
+    {
+     "group": "false alarms (FP)",
+     "n": 93,
+     "Seconds of Use": 655.0,
+     "Frequency of use": 16.0,
+     "Frequency of SMS": 9.0,
+     "Distinct Called Numbers": 7.0,
+     "Subscription Length": 35.0,
+     "Call Failure": 3.0,
+     "Complains": 0.06451612903225806
+    },
+    {
+     "group": "correct non-churners (TN)",
+     "n": 1349,
+     "Seconds of Use": 3890.0,
+     "Frequency of use": 68.0,
+     "Frequency of SMS": 28.0,
+     "Distinct Called Numbers": 25.0,
+     "Subscription Length": 35.0,
+     "Call Failure": 7.0,
+     "Complains": 0.010378057820607857
+    }
+   ]
+  }
+ },
+ "usage_edges": [
+  1533.0,
+  3085.0,
+  6482.25
+ ],
+ "tenure_edges": [
+  32.0,
+  37.0
+ ],
+ "test": {
+  "n": 570,
+  "churners": 89,
+  "metrics": {
+   "pr_auc": 0.8998971778207294,
+   "roc_auc": 0.9701931836763298,
+   "brier": 0.0391560077343486,
+   "log_loss": 0.14305559412830515,
+   "n_exact_0_or_1": 0
+  },
+  "pr_auc_ci": [
+   0.8413269790730887,
+   0.9454215203035848
+  ],
+  "roc_auc_ci": [
+   0.946555979097429,
+   0.9879068784424604
+  ],
+  "at_rule": {
+   "threshold": 0.12351523148820905,
+   "alerts": 116,
+   "precision": 0.6982758620689655,
+   "recall": 0.9101123595505618,
+   "f1": 0.7902439024390243,
+   "tn": 446,
+   "fp": 35,
+   "fn": 8,
+   "tp": 81
+  },
+  "capacity": [
+   {
+    "capacity": "top 5%",
+    "n_contacted": 29,
+    "precision_at_n": 0.9655172413793104,
+    "recall_at_n": 0.3146067415730337,
+    "lift": 6.1836497481596275,
+    "churners_captured": 28,
+    "churners_missed": 61,
+    "false_positives": 1,
+    "score_at_nth": 0.979157583886718,
+    "n_at_or_above_score": 29
+   },
+   {
+    "capacity": "top 10%",
+    "n_contacted": 57,
+    "precision_at_n": 0.9122807017543859,
+    "recall_at_n": 0.5842696629213483,
+    "lift": 5.842696629213482,
+    "churners_captured": 52,
+    "churners_missed": 37,
+    "false_positives": 5,
+    "score_at_nth": 0.8804572365872609,
+    "n_at_or_above_score": 57
+   },
+   {
+    "capacity": "top 20%",
+    "n_contacted": 114,
+    "precision_at_n": 0.7105263157894737,
+    "recall_at_n": 0.9101123595505618,
+    "lift": 4.550561797752809,
+    "churners_captured": 81,
+    "churners_missed": 8,
+    "false_positives": 33,
+    "score_at_nth": 0.1334457165660395,
+    "n_at_or_above_score": 114
+   }
+  ],
+  "reliability": [
+   {
+    "bin": "0.0-0.1",
+    "count": 449,
+    "mean_score": 0.01023620002920877,
+    "observed_rate": 0.011135857461024499
+   },
+   {
+    "bin": "0.1-0.3",
+    "count": 22,
+    "mean_score": 0.17557040162603507,
+    "observed_rate": 0.2727272727272727
+   },
+   {
+    "bin": "0.3-0.5",
+    "count": 12,
+    "mean_score": 0.41054598933234887,
+    "observed_rate": 0.3333333333333333
+   },
+   {
+    "bin": "0.5-0.7",
+    "count": 6,
+    "mean_score": 0.62175530565396,
+    "observed_rate": 0.3333333333333333
+   },
+   {
+    "bin": "0.7-0.9",
+    "count": 29,
+    "mean_score": 0.8084990512897459,
+    "observed_rate": 0.7931034482758621
+   },
+   {
+    "bin": "0.9-1.0",
+    "count": 52,
+    "mean_score": 0.9779582401797448,
+    "observed_rate": 0.9423076923076923
+   }
+  ]
+ }
+}

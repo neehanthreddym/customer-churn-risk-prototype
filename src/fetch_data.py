@@ -1,6 +1,6 @@
 """Fetch UCI 'Iranian Churn' (id=563) and save it UNTOUCHED under data/raw/.
 
-Public data (CC BY 4.0, DOI 10.24432/C5JW3Z) - not company data.
+Source: UCI Machine Learning Repository, CC BY 4.0, DOI 10.24432/C5JW3Z.
 """
 import json
 from pathlib import Path

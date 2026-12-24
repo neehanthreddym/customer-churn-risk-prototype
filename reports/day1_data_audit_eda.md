@@ -1,6 +1,6 @@
 # Day 1 — Data Audit & EDA: Customer Churn-Risk Prototype
 
-> **Public data, not company data.** UCI Machine Learning Repository, *Iranian Churn* (dataset 563), DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z). License: the UCI dataset page lists CC BY 4.0; the ucimlrepo metadata `license` field was empty. Used for a supervisor-approved internal training prototype. All numbers below were computed by `src/eda.py` from `data/raw/iranian_churn_raw.csv`.
+> Data: UCI Machine Learning Repository, *Iranian Churn* (dataset 563), DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z). License: the UCI dataset page lists CC BY 4.0; the ucimlrepo metadata `license` field was empty. Used for a supervisor-approved internal training prototype. All numbers below were computed by `src/eda.py` from `data/raw/iranian_churn_raw.csv`.
 
 ## 1. Reproduce
 
@@ -244,7 +244,7 @@ Pearson correlation of each feature with `Churn` (ordinal/binary columns treated
 - **Imbalance** (15.7% positive): use PR-AUC, recall@k, calibration; avoid accuracy.
 - **Complaints dominate:** `Complains` has the highest correlation with the label (§6) and is binary; check whether complaint timing precedes or follows the decision to leave (not knowable here).
 - **Duplicates across folds** can inflate scores (small measured effect, §8) → dedupe or group before splitting.
-- **Generalisation:** this is one Iranian telco, anonymised public data; do not read thresholds or effect sizes as applicable to any company data.
+- **Generalisation:** this is one anonymised Iranian telecom dataset; thresholds and effect sizes may not generalise to other populations.
 - **Ordinal vs categorical encodings:** keep `Charge Amount` / `Age Group` as ordered integers; one-hot `Tariff Plan`/`Status` as 0/1 flags.
 
 ## 11. Recommended feature decisions (Day 2 input)

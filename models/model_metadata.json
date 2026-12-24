@@ -1,0 +1,82 @@
+{
+  "model_version": "1.0.0",
+  "model_family": "HistGradientBoosting",
+  "params": {
+    "class_weight": "balanced",
+    "learning_rate": 0.1,
+    "max_iter": 400,
+    "max_leaf_nodes": 31
+  },
+  "calibration": "sigmoid",
+  "score_type": "sigmoid-calibrated score",
+  "features": [
+    "Call Failure",
+    "Complains",
+    "Subscription Length",
+    "Charge Amount",
+    "Seconds of Use",
+    "Frequency of use",
+    "Frequency of SMS",
+    "Distinct Called Numbers",
+    "Age Group",
+    "Tariff Plan"
+  ],
+  "excluded_fields": [
+    "Status",
+    "Customer Value",
+    "Age"
+  ],
+  "operating_rule": {
+    "threshold": 0.12351523148820905,
+    "capacity_pct": 0.2,
+    "description": "prototype default: flag if score >= threshold (validation top-20% cutoff); a real team must set N from contact capacity"
+  },
+  "training_date": "2026-12-23",
+  "training_rows": 1710,
+  "dataset": {
+    "name": "UCI Iranian Churn",
+    "id": 563,
+    "doi": "10.24432/C5JW3Z",
+    "license": "CC BY 4.0"
+  },
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "evaluation_summary": {
+    "repeated_cv": {
+      "pr_auc_mean": 0.944716665628377,
+      "pr_auc_std": 0.020880804474501774,
+      "pr_auc_std_of_repeat_means": 0.00555119372397721,
+      "roc_auc_mean": 0.9866421027088436,
+      "roc_auc_std": 0.007120535978236622,
+      "roc_auc_std_of_repeat_means": 0.002192629233937555
+    },
+    "validation": {
+      "pr_auc": 0.9107501415607273,
+      "roc_auc": 0.9745614239996262,
+      "brier": 0.038498113641198865,
+      "log_loss": 0.13447412718525378,
+      "n_exact_0_or_1": 0
+    },
+    "test": {
+      "pr_auc": 0.8998971778207294,
+      "roc_auc": 0.9701931836763298,
+      "brier": 0.0391560077343486,
+      "log_loss": 0.14305559412830515,
+      "n_exact_0_or_1": 0,
+      "at_operating_rule": {
+        "threshold": 0.12351523148820905,
+        "alerts": 116,
+        "precision": 0.6982758620689655,
+        "recall": 0.9101123595505618,
+        "f1": 0.7902439024390243,
+        "tn": 446,
+        "fp": 35,
+        "fn": 8,
+        "tp": 81
+      }
+    }
+  }
+}

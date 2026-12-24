@@ -1,6 +1,6 @@
 # Day 2 — Preprocessing, Feature Engineering and Baseline Models
 
-> **Public data, not company data** (UCI *Iranian Churn*, dataset 563, DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z), CC BY 4.0 per the UCI page). Supervisor-approved internal training prototype. All numbers are produced by `src/train_baselines.py`; the machine-readable table is `reports/day2_experiments.csv`.
+> Data: UCI *Iranian Churn* (dataset 563, DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z), CC BY 4.0 per the UCI page). Supervisor-approved internal training prototype. All numbers are produced by `src/train_baselines.py`; the machine-readable table is `reports/day2_experiments.csv`.
 
 ## 1. Reproduce
 
@@ -60,7 +60,7 @@ Fixed, untuned baseline settings (hyperparameter tuning is Day 3). `class_weight
 
 Churn is the minority class (15.6% of deduplicated rows). Accuracy is uninformative (always predicting no churn is ~84.4% accurate). ROC-AUC can look good while precision on the minority class is poor. **PR-AUC (average precision) is the headline metric**; its chance level equals the positive rate (15.6% on validation, 15.7% on train), so it must be read against that number, not against 0.5. Precision, recall, F1 and confusion matrices use a fixed threshold of 0.5.
 
-## 6. Results — validation split (scored once)
+## 6. Results — validation split (one read per model)
 
 n = 570, churners = 89 (15.6%); chance-level PR-AUC = 0.156.
 
@@ -136,7 +136,7 @@ Validation (one fit on the full training split). CV matrices are summed over the
 - **Small positive counts.** Validation has 570 rows and 89 churners (training: 268); metrics have non-trivial sampling error. Group-stratified splits are approximately, not exactly, stratified.
 - **Untuned, uncalibrated, fixed-threshold.** Baselines use default-style hyperparameters, `class_weight='balanced'` distorts probabilities, and the 0.5 threshold is arbitrary. None of this is a final model.
 - **Test set untouched.** Final evaluation is deferred to Day 3, after model and threshold choices are frozen on train/validation only.
-- **Public data, single telecom, observational.** Results do not transfer to any company's customers and carry no causal interpretation. The unverified assumption that every feature stops at month 9 (UCI documentation) still applies.
+- **Single telecom dataset, observational.** Results may not generalise to other populations and carry no causal interpretation. The unverified assumption that every feature stops at month 9 (UCI documentation) still applies.
 
 ## 11. Handed to Day 3
 
